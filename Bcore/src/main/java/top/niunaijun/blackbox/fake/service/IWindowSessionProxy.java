@@ -10,8 +10,6 @@ import top.niunaijun.blackbox.fake.hook.BinderInvocationStub;
 import top.niunaijun.blackbox.fake.hook.MethodHook;
 import top.niunaijun.blackbox.fake.hook.ProxyMethod;
 
-
-
 public class IWindowSessionProxy extends BinderInvocationStub {
     public static final String TAG = "WindowSessionStub";
 
@@ -46,14 +44,11 @@ public class IWindowSessionProxy extends BinderInvocationStub {
     public static class AddToDisplay extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
-            for (Object arg : args) {
-                if (arg == null) {
-                    continue;
-                }
-                if (arg instanceof WindowManager.LayoutParams) {
-                    WindowManager.LayoutParams lp = (WindowManager.LayoutParams) arg;
-                    lp.packageName = BlackBoxCore.getHostPkg();
-                    if (BlackBoxCore.get().isDisableFlagSecure()) {
+            if (args != null) {
+                for (Object arg : args) {
+                    if (arg instanceof WindowManager.LayoutParams) {
+                        WindowManager.LayoutParams lp = (WindowManager.LayoutParams) arg;
+                        lp.packageName = BlackBoxCore.getHostPkg();
                         lp.flags &= ~WindowManager.LayoutParams.FLAG_SECURE;
                     }
                 }
@@ -66,22 +61,27 @@ public class IWindowSessionProxy extends BinderInvocationStub {
     public static class AddToDisplayAsUser extends AddToDisplay {
     }
 
+    @ProxyMethod("addToDisplayWithoutInputChannel")
+    public static class AddToDisplayWithoutInputChannel extends AddToDisplay {
+    }
+
     @ProxyMethod("relayout")
     public static class Relayout extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
-            for (Object arg : args) {
-                if (arg == null) {
-                    continue;
-                }
-                if (arg instanceof WindowManager.LayoutParams) {
-                    WindowManager.LayoutParams lp = (WindowManager.LayoutParams) arg;
-                    if (BlackBoxCore.get().isDisableFlagSecure()) {
+            if (args != null) {
+                for (Object arg : args) {
+                    if (arg instanceof WindowManager.LayoutParams) {
+                        WindowManager.LayoutParams lp = (WindowManager.LayoutParams) arg;
                         lp.flags &= ~WindowManager.LayoutParams.FLAG_SECURE;
                     }
                 }
             }
             return method.invoke(who, args);
         }
+    }
+
+    @ProxyMethod("relayoutAsync")
+    public static class RelayoutAsync extends Relayout {
     }
 }
