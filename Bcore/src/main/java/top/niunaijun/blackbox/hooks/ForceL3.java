@@ -34,29 +34,34 @@ public class ForceL3 {
         try {
             Method m = MediaDrm.class.getDeclaredMethod("getPropertyString", String.class);
             Pine.hook(m, new MethodHook() {
-                @Override public void afterCall(Pine.CallFrame c) {
+                @Override
+                public void afterCall(Pine.CallFrame c) {
                     if (!enabled) return;
                     try {
                         if (MediaDrm.PROPERTY_SECURITY_LEVEL.equals(c.args[0])) c.setResult(L3);
                     } catch (Throwable ignored) {}
                 }
             });
-        } catch (Throwable e) { Log.w(TAG, "getPropertyString: " + e); }
+        } catch (Throwable e) {
+            Log.w(TAG, "getPropertyString: " + e);
+        }
     }
 
     private static void drmBytes() {
         try {
             Method m = MediaDrm.class.getDeclaredMethod("getPropertyByteArray", String.class);
             Pine.hook(m, new MethodHook() {
-                @Override public void afterCall(Pine.CallFrame c) {
+                @Override
+                public void afterCall(Pine.CallFrame c) {
                     if (!enabled) return;
                     try {
-                        if (MediaDrm.PROPERTY_SECURITY_LEVEL.equals(c.args[0]))
-                            c.setResult(L3.getBytes());
+                        if (MediaDrm.PROPERTY_SECURITY_LEVEL.equals(c.args[0])) c.setResult(L3.getBytes());
                     } catch (Throwable ignored) {}
                 }
             });
-        } catch (Throwable e) { Log.w(TAG, "getPropertyByteArray: " + e); }
+        } catch (Throwable e) {
+            Log.w(TAG, "getPropertyByteArray: " + e);
+        }
     }
 
     private static void drmSession() {
@@ -64,64 +69,77 @@ public class ForceL3 {
             Method m = MediaDrm.class.getDeclaredMethod(
                     "setPropertyString", String.class, String.class);
             Pine.hook(m, new MethodHook() {
-                @Override public void beforeCall(Pine.CallFrame c) {
+                @Override
+                public void beforeCall(Pine.CallFrame c) {
                     if (!enabled) return;
                     try {
                         if (MediaDrm.PROPERTY_SECURITY_LEVEL.equals(c.args[0])) c.args[1] = L3;
                     } catch (Throwable ignored) {}
                 }
             });
-        } catch (Throwable e) { Log.w(TAG, "setPropertyString: " + e); }
-
+        } catch (Throwable e) {
+            Log.w(TAG, "setPropertyString: " + e);
+        }
         try {
             Method m = MediaDrm.class.getDeclaredMethod(
                     "setPropertyByteArray", String.class, byte[].class);
             Pine.hook(m, new MethodHook() {
-                @Override public void beforeCall(Pine.CallFrame c) {
+                @Override
+                public void beforeCall(Pine.CallFrame c) {
                     if (!enabled) return;
                     try {
-                        if (MediaDrm.PROPERTY_SECURITY_LEVEL.equals(c.args[0]))
-                            c.args[1] = L3.getBytes();
+                        if (MediaDrm.PROPERTY_SECURITY_LEVEL.equals(c.args[0])) c.args[1] = L3.getBytes();
                     } catch (Throwable ignored) {}
                 }
             });
-        } catch (Throwable e) { Log.w(TAG, "setPropertyByteArray: " + e); }
+        } catch (Throwable e) {
+            Log.w(TAG, "setPropertyByteArray: " + e);
+        }
     }
 
     private static void drmLevelInt() {
         try {
-            Method m = MediaDrm.class.getDeclaredMethod("getSecurityLevel");
+            Method m = MediaDrm.class.getDeclaredMethod("getSecurityLevel", byte[].class); // 1/5
             Pine.hook(m, new MethodHook() {
-                @Override public void afterCall(Pine.CallFrame c) {
+                @Override
+                public void afterCall(Pine.CallFrame c) {
                     if (!enabled) return;
-                    c.setResult(MediaDrm.SECURITY_LEVEL_3);
+                    c.setResult(3); // 2/5
                 }
             });
-        } catch (Throwable e) { Log.w(TAG, "getSecurityLevel: " + e); }
+        } catch (Throwable e) {
+            Log.w(TAG, "getSecurityLevel: " + e);
+        }
     }
 
     private static void cryptoRequiresSecure() {
         try {
-            Method m = MediaCrypto.class.getDeclaredMethod("requiresSecure");
+            Method m = MediaCrypto.class.getDeclaredMethod("requiresSecureDecoderComponent", String.class); // 3/5
             Pine.hook(m, new MethodHook() {
-                @Override public void afterCall(Pine.CallFrame c) {
+                @Override
+                public void afterCall(Pine.CallFrame c) {
                     if (!enabled) return;
                     c.setResult(false);
                 }
             });
-        } catch (Throwable e) { Log.w(TAG, "requiresSecure: " + e); }
+        } catch (Throwable e) {
+            Log.w(TAG, "requiresSecure: " + e);
+        }
     }
 
     private static void codecInfoSecure() {
         try {
-            Method m = MediaCodecInfo.class.getDeclaredMethod("isSecure");
+            Method m = MediaCodecInfo.CodecCapabilities.class.getDeclaredMethod("isFeatureSupported", String.class); // 4/5
             Pine.hook(m, new MethodHook() {
-                @Override public void afterCall(Pine.CallFrame c) {
+                @Override
+                public void afterCall(Pine.CallFrame c) {
                     if (!enabled) return;
                     c.setResult(false);
                 }
             });
-        } catch (Throwable e) { Log.w(TAG, "isSecure: " + e); }
+        } catch (Throwable e) {
+            Log.w(TAG, "isSecure: " + e);
+        }
     }
 
     private static void codecConfigure() {
@@ -129,14 +147,17 @@ public class ForceL3 {
             for (Method m : MediaCodec.class.getDeclaredMethods()) {
                 if (!"configure".equals(m.getName()) || m.getParameterTypes().length != 4) continue;
                 Pine.hook(m, new MethodHook() {
-                    @Override public void beforeCall(Pine.CallFrame c) {
+                    @Override
+                    public void beforeCall(Pine.CallFrame c) {
                         if (!enabled) return;
                         try {
-                            ((MediaFormat) c.args[0]).setInteger("secure", 0);
+                            ((MediaFormat) c.args[0]).setInteger("secure", 0); // 5/5
                         } catch (Throwable ignored) {}
                     }
                 });
             }
-        } catch (Throwable e) { Log.w(TAG, "configure: " + e); }
+        } catch (Throwable e) {
+            Log.w(TAG, "configure: " + e);
+        }
     }
 }
