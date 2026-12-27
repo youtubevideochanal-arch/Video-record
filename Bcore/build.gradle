@@ -41,7 +41,7 @@ android {
         targetCompatibility JavaVersion.VERSION_21
     }
 
-    tasks.withType(JavaCompile) {
+    tasks.withType(JavaCompile).configureEach {
         options.compilerArgs << "-Xlint:-deprecation" << "-Xlint:-unchecked" << "-Xlint:-rawtypes"
         options.fork = true
         options.forkOptions.jvmArgs << "-Xmx2048m"
@@ -51,28 +51,28 @@ android {
         unitTests.returnDefaultValues = true
     }
 
-    packagingOptions {
+    packaging {
         jniLibs {
             useLegacyPackaging true
         }
     }
 
-    lintOptions {
+    lint {
         checkReleaseBuilds false
         abortOnError false
         warningsAsErrors false
-        disable "UnusedResources", 'RestrictedApi'
-        textOutput "stdout"
+        disable "UnusedResources", "RestrictedApi"
+        textOutput file("stdout")
         textReport false
-        checkOnly 'NewApi', 'InlinedApi'
+        checkOnly "NewApi", "InlinedApi"
     }
 }
 
 // Strip the AIDL-generated "Using: ..." comment line which contains backslash sequences
 // that Java's compiler mis-parses as Unicode escapes on Windows paths.
-tasks.matching { it.name.startsWith('compileReleaseJavaWithJavac') || it.name.startsWith('compileDebugJavaWithJavac') }.all {
+tasks.matching { it.name.startsWith('compileReleaseJavaWithJavac') || it.name.startsWith('compileDebugJavaWithJavac') }.configureEach {
     doFirst {
-        def aidlOut = file("$buildDir/generated/aidl_source_output_dir")
+        def aidlOut = layout.buildDirectory.dir("generated/aidl_source_output_dir").get().asFile
         if (aidlOut.exists()) {
             aidlOut.eachFileRecurse { f ->
                 if (f.name.endsWith('.java')) {
@@ -87,7 +87,7 @@ tasks.matching { it.name.startsWith('compileReleaseJavaWithJavac') || it.name.st
     }
 }
 
-tasks.withType(Javadoc) {
+tasks.withType(Javadoc).configureEach {
     options.addStringOption('Xdoclint:none', '-quiet')
     options.addStringOption('encoding', 'UTF-8')
     options.addStringOption('charSet', 'UTF-8')
@@ -101,5 +101,4 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'com.moandjiezana.toml:toml4j:0.7.2'
     implementation 'com.github.tiann:FreeReflection:3.2.2'
-    implementation 'com.canyie.pine:core:0.3.0'
 }
