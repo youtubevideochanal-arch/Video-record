@@ -101,4 +101,8 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'com.moandjiezana.toml:toml4j:0.7.2'
     implementation 'com.github.tiann:FreeReflection:3.2.2'
+
+    // Pine ART hook library (verify exact version/artifact against your Maven/JitPack repo or local AAR in Bcore/libs)
+    implementation 'com.canyie.pine:core:0.3.0'
+    implementation 'com.canyie.pine:xposed:0.3.0'
 }
