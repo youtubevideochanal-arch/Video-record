@@ -38,7 +38,7 @@ public class ForceL3 {
                 public void afterCall(Pine.CallFrame c) {
                     if (!enabled) return;
                     try {
-                        if (MediaDrm.PROPERTY_SECURITY_LEVEL.equals(c.args[0])) c.setResult(L3);
+                        if ("securityLevel".equals(c.args[0])) c.setResult(L3);
                     } catch (Throwable ignored) {}
                 }
             });
@@ -55,7 +55,7 @@ public class ForceL3 {
                 public void afterCall(Pine.CallFrame c) {
                     if (!enabled) return;
                     try {
-                        if (MediaDrm.PROPERTY_SECURITY_LEVEL.equals(c.args[0])) c.setResult(L3.getBytes());
+                        if ("securityLevel".equals(c.args[0])) c.setResult(L3.getBytes());
                     } catch (Throwable ignored) {}
                 }
             });
@@ -73,7 +73,7 @@ public class ForceL3 {
                 public void beforeCall(Pine.CallFrame c) {
                     if (!enabled) return;
                     try {
-                        if (MediaDrm.PROPERTY_SECURITY_LEVEL.equals(c.args[0])) c.args[1] = L3;
+                        if ("securityLevel".equals(c.args[0])) c.args[1] = L3;
                     } catch (Throwable ignored) {}
                 }
             });
@@ -88,7 +88,7 @@ public class ForceL3 {
                 public void beforeCall(Pine.CallFrame c) {
                     if (!enabled) return;
                     try {
-                        if (MediaDrm.PROPERTY_SECURITY_LEVEL.equals(c.args[0])) c.args[1] = L3.getBytes();
+                        if ("securityLevel".equals(c.args[0])) c.args[1] = L3.getBytes();
                     } catch (Throwable ignored) {}
                 }
             });
