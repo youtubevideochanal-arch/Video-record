@@ -7,8 +7,8 @@ import android.media.MediaDrm;
 import android.media.MediaFormat;
 import android.util.Log;
 
-import com.canyie.pine.Pine;
-import com.canyie.pine.callback.MethodHook;
+import top.canyie.pine.Pine;
+import top.canyie.pine.callback.MethodHook;
 
 import java.lang.reflect.Method;
 
