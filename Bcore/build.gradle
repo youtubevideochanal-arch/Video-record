@@ -93,17 +93,24 @@ tasks.withType(Javadoc).configureEach {
     options.addStringOption('charSet', 'UTF-8')
 }
 
-def pineVersion = rootProject.ext.has('pineVersion') ? rootProject.ext.pineVersion : '0.3.0'
+def pineVersion = rootProject.ext.has('pineVersion') ? rootProject.ext.pineVersion : null //[span_2](start_span)[span_2](end_span)
 
 dependencies {
-    implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
-    implementation 'com.google.android.material:material:1.3.0'
-    implementation(project(":black-reflection"))
-    annotationProcessor(project(":compiler"))
-    implementation 'androidx.appcompat:appcompat:1.2.0'
-    implementation 'com.moandjiezana.toml:toml4j:0.7.2'
-    implementation 'com.github.tiann:FreeReflection:3.2.2'
+    // --- Existing dependencies (beech mein / pehle se maujood) ---
+    implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"]) //[span_3](start_span)[span_3](end_span)
+    implementation 'com.google.android.material:material:<YOUR_VERSION>' // screenshot mein cut hai[span_4](start_span)[span_4](end_span)
+    implementation(project(":black-reflection")) //[span_5](start_span)[span_5](end_span)
+    annotationProcessor(project(":compiler")) //[span_6](start_span)[span_6](end_span)
+    implementation 'androidx.appcompat:appcompat:1.2.<PATCH>' // screenshot mein cut hai[span_7](start_span)[span_7](end_span)
+    implementation 'com.moandjiezana.toml:toml4j:0.7.<PATCH>' // screenshot mein cut hai[span_8](start_span)[span_8](end_span)
+    implementation 'com.github.tiann:FreeReflection:<VERSION>' // screenshot mein cut hai[span_9](start_span)[span_9](end_span)
 
-    // Pine dependencies removed until a valid local AAR/module or verified Maven coordinates are added.
-    // If you have a separate dependencies file in Bcore/, link it with: apply from: 'your-deps.gradle'
+    // --- Pine & nayi dependencies (ForceL3.java ke liye) ---
+    // 1. Agar Pine ka local .aar / .jar Bcore/libs/ mein hai:
+    //    implementation files("libs/<exact-pine-file>.aar")
+
+    // 2. Agar remote Maven/JitPack repo active hai aur coordinates verified hain:
+    //    implementation "top.canyie.pine:core:${pineVersion}"
+    //    implementation "top.canyie.pine:xposed:${pineVersion}"
 }
+
