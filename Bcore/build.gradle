@@ -98,10 +98,10 @@ def pineVersion = rootProject.ext.has('pineVersion') ? rootProject.ext.pineVersi
 dependencies {
     // --- Existing dependencies (beech mein / pehle se maujood) ---
     implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"]) //[span_3](start_span)[span_3](end_span)
-    implementation 'com.google.android.material:material:<YOUR_VERSION>' // screenshot mein cut hai[span_4](start_span)[span_4](end_span)
+    implementation 'com.google.android.material:material:1.12.0' // screenshot mein cut hai[span_4](start_span)[span_4](end_span)
     implementation(project(":black-reflection")) 
     annotationProcessor(project(":compiler")) 
-    implementation 'androidx.appcompat:appcompat:1.2.<PATCH>' // screenshot mein cut hai[span_7](start_span)[span_7](end_span)
+    implementation 'androidx.appcompat:appcompat:1.2.0' // screenshot mein cut hai[span_7](start_span)[span_7](end_span)
     implementation 'com.moandjiezana.toml:toml4j:0.7.2'
     implementation 'com.github.tiann:FreeReflection:3.1.0' // screenshot mein cut hai[span_9](start_span)[span_9](end_span)
 
