@@ -104,8 +104,6 @@ dependencies {
     implementation 'com.moandjiezana.toml:toml4j:0.7.2'
     implementation 'com.github.tiann:FreeReflection:3.2.2'
 
-    // Pine hook framework dependencies
-    implementation "top.canyie.pine:core:${pineVersion}"
-    implementation "top.canyie.pine:xposed:${pineVersion}"
-    // implementation "top.canyie.pine:enhances:${pineVersion}"
+    // Pine dependencies removed until a valid local AAR/module or verified Maven coordinates are added.
+    // If you have a separate dependencies file in Bcore/, link it with: apply from: 'your-deps.gradle'
 }
