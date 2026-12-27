@@ -96,21 +96,14 @@ tasks.withType(Javadoc).configureEach {
 def pineVersion = rootProject.ext.has('pineVersion') ? rootProject.ext.pineVersion : null //[span_2](start_span)[span_2](end_span)
 
 dependencies {
-    // --- Existing dependencies (beech mein / pehle se maujood) ---
-    implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"]) //[span_3](start_span)[span_3](end_span)
-    implementation 'com.google.android.material:material:1.12.0' // screenshot mein cut hai[span_4](start_span)[span_4](end_span)
-    implementation(project(":black-reflection")) 
-    annotationProcessor(project(":compiler")) 
-    implementation 'androidx.appcompat:appcompat:1.2.0' // screenshot mein cut hai[span_7](start_span)[span_7](end_span)
+    // --- Existing dependencies ---
+    implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation(project(":black-reflection"))
+    annotationProcessor(project(":compiler"))
+    implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'com.moandjiezana.toml:toml4j:0.7.2'
-    implementation 'com.github.tiann:FreeReflection:3.1.0' // screenshot mein cut hai[span_9](start_span)[span_9](end_span)
-
-    // --- Pine & nayi dependencies (ForceL3.java ke liye) ---
-    // 1. Agar Pine ka local .aar / .jar Bcore/libs/ mein hai:
-    //    implementation files("libs/<exact-pine-file>.aar")
-
-    // 2. Agar remote Maven/JitPack repo active hai aur coordinates verified hain:
-    //    implementation "top.canyie.pine:core:${pineVersion}"
-    //    implementation "top.canyie.pine:xposed:${pineVersion}"
+    implementation 'com.github.tiann:FreeReflection:3.1.0'
+    implementation 'top.canyie.pine:core:0.3.0'
 }
 
